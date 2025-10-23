@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Translite</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="popup">
+      <header>
+        <div class="title">
+          <img src="../assets/icon.png" alt="" class="logo" />
+          <h1>Translite</h1>
+        </div>
+        <button id="openOptions" type="button" title="Open options">⚙️</button>
+      </header>
+
+      <section class="languages">
+        <label>
+          <span>From</span>
+          <select id="popupFrom"></select>
+        </label>
+        <button id="popupSwap" type="button" aria-label="Swap languages">⇄</button>
+        <label>
+          <span>To</span>
+          <select id="popupTo"></select>
+        </label>
+      </section>
+
+      <label class="textarea-label" for="popupText">Quick translate</label>
+      <textarea id="popupText" rows="4" placeholder="Type or paste text to translate..."></textarea>
+
+      <div class="buttons">
+        <button id="popupTranslate" type="button">Translate</button>
+        <button id="popupOpenModal" type="button" class="secondary">Open modal on tab</button>
+      </div>
+
+      <section class="result" id="popupResult">No translation yet.</section>
+      <p id="popupStatus" class="status" hidden></p>
+    </main>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

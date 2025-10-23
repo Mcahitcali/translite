@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <title>Translite Options</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+
+<body>
+  <div class="container">
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <img src="../assets/icon.png" alt="Translite" class="sidebar-logo" />
+        <h2 class="sidebar-title">Translite</h2>
+      </div>
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-tab="settings">
+          <span class="nav-icon">⚙️</span>
+          <span class="nav-label">Settings</span>
+        </button>
+        <button class="nav-item" data-tab="analytics">
+          <span class="nav-icon">📊</span>
+          <span class="nav-label">Analytics</span>
+        </button>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Settings Tab -->
+      <div class="tab-content active" id="settings-tab">
+        <div class="content-header">
+          <h1>Settings</h1>
+          <p>Configure your translation preferences and API keys.</p>
+        </div>
+        <section class="card">
+          <h2>Default languages</h2>
+          <p>We will use these whenever the modal opens.</p>
+          <div class="form-grid">
+            <label>
+              <span>From</span>
+              <select id="defaultFrom"></select>
+            </label>
+            <label>
+              <span>To</span>
+              <select id="defaultTo"></select>
+            </label>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>AI provider</h2>
+          <p>Pick which model handles translations. Save to apply your selection.</p>
+          <div class="provider-grid">
+            <label class="provider-option">
+              <input type="radio" name="provider" value="openrouter" checked />
+              <div>
+                <span class="provider-title">OpenRouter</span>
+                <span class="provider-caption">GPT-4o-mini via OpenRouter. Requires an OpenRouter API key.</span>
+              </div>
+            </label>
+            <label class="provider-option">
+              <input type="radio" name="provider" value="gemini" />
+              <div>
+                <span class="provider-title">Gemini</span>
+                <span class="provider-caption">Gemini 2.5 Flash via Google. Requires a Gemini API key.</span>
+              </div>
+            </label>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>API keys</h2>
+          <p>Store the keys for the providers you plan to use. <a href="https://openrouter.ai/keys" target="_blank"
+              rel="noopener noreferrer">OpenRouter key</a> · <a href="https://aistudio.google.com/app/apikey"
+              target="_blank" rel="noopener noreferrer">Gemini key</a></p>
+          <div class="form-grid">
+            <label class="api-label">
+              <span>OpenRouter API key</span>
+              <input id="apiKeyOpenRouter" type="password" placeholder="sk-..." autocomplete="off" />
+            </label>
+            <label class="api-label">
+              <span>Gemini API key</span>
+              <input id="apiKeyGemini" type="password" placeholder="AIza..." autocomplete="off" />
+            </label>
+          </div>
+          <div class="button-row">
+            <button id="saveOptions" type="button">Save preferences</button>
+            <button id="clearKeys" type="button" class="secondary">Clear stored keys</button>
+          </div>
+        </section>
+
+        <p id="status" class="status" role="status" hidden></p>
+      </div>
+
+      <!-- Analytics Tab -->
+      <div class="tab-content" id="analytics-tab">
+        <div class="content-header">
+          <h1>Analytics</h1>
+          <p>Track your translation usage and performance metrics.</p>
+        </div>
+        <section class="card">
+          <h2>Overall Statistics</h2>
+          <p>Total usage across all API providers.</p>
+          <div class="analytics-grid">
+            <div class="stat-card">
+              <div class="stat-label">Total Characters</div>
+              <div class="stat-value" id="totalCharacters">0</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Total Words</div>
+              <div class="stat-value" id="totalWords">0</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Total Requests</div>
+              <div class="stat-value" id="totalRequests">0</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Successful</div>
+              <div class="stat-value success" id="successfulRequests">0</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Total Errors</div>
+              <div class="stat-value error" id="totalErrors">0</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Floating Icon Clicks</div>
+              <div class="stat-value" id="floatingIconClicks">0</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Gemini Statistics</h2>
+          <p>Translation statistics for Gemini API.</p>
+          <div class="analytics-grid">
+            <div class="stat-card">
+              <div class="stat-label">Requests</div>
+              <div class="stat-value" id="geminiRequests">0</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Successful</div>
+              <div class="stat-value success" id="geminiSuccessful">0</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Errors</div>
+              <div class="stat-value error" id="geminiErrors">0</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Success Rate</div>
+              <div class="stat-value" id="geminiSuccessRate">0%</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>OpenRouter Statistics</h2>
+          <p>Translation statistics for OpenRouter API.</p>
+          <div class="analytics-grid">
+            <div class="stat-card">
+              <div class="stat-label">Requests</div>
+              <div class="stat-value" id="openrouterRequests">0</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Successful</div>
+              <div class="stat-value success" id="openrouterSuccessful">0</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Errors</div>
+              <div class="stat-value error" id="openrouterErrors">0</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Success Rate</div>
+              <div class="stat-value" id="openrouterSuccessRate">0%</div>
+            </div>
+          </div>
+        </section>
+
+        <div class="button-row">
+          <button id="resetAnalytics" type="button" class="secondary">Reset Analytics</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="options.js"></script>
+  <script type="module" src="analytics.js"></script>
+  <script type="module" src="tabs.js"></script>
+</body>
+
+</html>

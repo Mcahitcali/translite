@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Translite Modal</title>
+    <link rel="stylesheet" href="modal.css" />
+  </head>
+  <body>
+    <div class="modal-card" id="modalCard">
+      <!-- Fixed Header -->
+      <div class="modal-header" id="modalHeader">
+        <img src="../assets/icon.png" alt="Translite" class="header-logo" />
+        <div class="loading-state" id="loadingState">
+          <img src="../assets/translation.gif" alt="Translating..." class="loading-animation" />
+        </div>
+        <div class="header-result" id="headerResult"></div>
+        <button class="close-button" id="closeModal" type="button" aria-label="Close modal">×</button>
+      </div>
+
+      <!-- Content Area -->
+      <div class="modal-content">
+        <!-- Result State -->
+        <div class="modal-state result-state" id="resultState">
+          <div id="translationOutput" class="translation-result"></div>
+        </div>
+
+        <!-- Error State -->
+        <div class="modal-state error-state" id="errorState">
+          <div class="error-content">
+            <div id="errorMessage" class="error-message"></div>
+            <button id="resendBtn" class="resend-button" type="button">Resend</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hidden elements for functionality -->
+      <select id="toLanguage" style="display: none;"></select>
+      <span id="statusMessage" style="display: none;"></span>
+      <span id="statusDot" style="display: none;"></span>
+      <span id="providerName" style="display: none;"></span>
+      <span id="lastError" style="display: none;"></span>
+    </div>
+
+    <script type="module" src="modal.js"></script>
+  </body>
+</html>
