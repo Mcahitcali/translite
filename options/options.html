@@ -92,6 +92,37 @@
           </div>
         </section>
 
+        <section class="card">
+          <h2>Gemini configuration</h2>
+          <p>Model and prompt templates used for Gemini. Leave blank to use safe defaults.</p>
+          <div class="form-grid">
+            <label class="api-label">
+              <span>Gemini model</span>
+              <input id="geminiModel" type="text" placeholder="gemini-2.5-flash" autocomplete="off" />
+            </label>
+          </div>
+          <div class="form-grid">
+            <label class="api-label">
+              <span>Translation system prompt</span>
+              <textarea id="geminiTranslationSystemPrompt" rows="4" spellcheck="false"></textarea>
+            </label>
+            <label class="api-label">
+              <span>Translation user template</span>
+              <textarea id="geminiTranslationUserTemplate" rows="3" spellcheck="false"></textarea>
+            </label>
+          </div>
+          <div class="form-grid">
+            <label class="api-label">
+              <span>Examples system prompt</span>
+              <textarea id="geminiExamplesSystemPrompt" rows="3" spellcheck="false"></textarea>
+            </label>
+            <label class="api-label">
+              <span>Examples user template</span>
+              <textarea id="geminiExamplesUserTemplate" rows="3" spellcheck="false"></textarea>
+            </label>
+          </div>
+        </section>
+
         <p id="status" class="status" role="status" hidden></p>
       </div>
 

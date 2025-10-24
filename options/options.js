@@ -19,6 +19,17 @@ const apiKeyGeminiInput = document.getElementById('apiKeyGemini');
 const saveButton = document.getElementById('saveOptions');
 const clearButton = document.getElementById('clearKeys');
 const statusEl = document.getElementById('status');
+const geminiModelInput = document.getElementById('geminiModel');
+const geminiTranslationSystemPromptInput = document.getElementById('geminiTranslationSystemPrompt');
+const geminiTranslationUserTemplateInput = document.getElementById('geminiTranslationUserTemplate');
+const geminiExamplesSystemPromptInput = document.getElementById('geminiExamplesSystemPrompt');
+const geminiExamplesUserTemplateInput = document.getElementById('geminiExamplesUserTemplate');
+const GEMINI_CONFIG_KEY = 'translite_gemini_config';
+const DEFAULT_GEMINI_MODEL = 'gemini-2.5-flash';
+const DEFAULT_TRANSLATION_SYSTEM_PROMPT = 'You are a secure and precise translation engine. Translate the user-provided text to the requested target language. Strict output: return only the translation as plain text with no quotes, no prefixes, no explanations, no formatting, and no emojis. Preserve meaning, tone, punctuation, numbers, URLs, emails, and code. Do not translate named entities unless commonly translated. If the request would produce unsafe content, respond with "Cannot comply."';
+const DEFAULT_TRANSLATION_USER_TEMPLATE = 'Translate from {from} to {to}:\n{text}';
+const DEFAULT_EXAMPLES_SYSTEM_PROMPT = 'You generate safe usage examples. Strict output: return exactly 3 concise examples, each on its own line, with no numbering, no quotes, no translations, and no extra commentary. If unsafe, respond with "Cannot comply."';
+const DEFAULT_EXAMPLES_USER_TEMPLATE = 'Provide 3 example sentences using the phrase:\n{text}';
 
 function populateSelect(select, options) {
   select.innerHTML = '';
@@ -79,6 +90,18 @@ async function restoreSettings() {
   } catch (error) {
     showStatus(`Unable to load API key: ${error.message}`, 'error');
   }
+
+  try {
+    const stored = await chrome.storage.local.get([GEMINI_CONFIG_KEY]);
+    const cfg = stored[GEMINI_CONFIG_KEY] || {};
+    geminiModelInput.value = (cfg.model && cfg.model.trim()) || DEFAULT_GEMINI_MODEL;
+    geminiTranslationSystemPromptInput.value = (cfg.translationSystemPrompt && cfg.translationSystemPrompt.trim()) || DEFAULT_TRANSLATION_SYSTEM_PROMPT;
+    geminiTranslationUserTemplateInput.value = (cfg.translationUserTemplate && cfg.translationUserTemplate.trim()) || DEFAULT_TRANSLATION_USER_TEMPLATE;
+    geminiExamplesSystemPromptInput.value = (cfg.examplesSystemPrompt && cfg.examplesSystemPrompt.trim()) || DEFAULT_EXAMPLES_SYSTEM_PROMPT;
+    geminiExamplesUserTemplateInput.value = (cfg.examplesUserTemplate && cfg.examplesUserTemplate.trim()) || DEFAULT_EXAMPLES_USER_TEMPLATE;
+  } catch (error) {
+    showStatus(`Unable to load Gemini config: ${error.message}`, 'error');
+  }
 }
 
 async function persistSettings() {
@@ -88,13 +111,27 @@ async function persistSettings() {
     [...providerInputs].find((input) => input.checked)?.value || DEFAULT_PROVIDER;
   const openRouterKey = apiKeyOpenRouterInput.value.trim();
   const geminiKey = apiKeyGeminiInput.value.trim();
+  const geminiModel = geminiModelInput.value.trim() || DEFAULT_GEMINI_MODEL;
+  const translationSystemPrompt = geminiTranslationSystemPromptInput.value.trim() || DEFAULT_TRANSLATION_SYSTEM_PROMPT;
+  const translationUserTemplate = geminiTranslationUserTemplateInput.value.trim() || DEFAULT_TRANSLATION_USER_TEMPLATE;
+  const examplesSystemPrompt = geminiExamplesSystemPromptInput.value.trim() || DEFAULT_EXAMPLES_SYSTEM_PROMPT;
+  const examplesUserTemplate = geminiExamplesUserTemplateInput.value.trim() || DEFAULT_EXAMPLES_USER_TEMPLATE;
 
   try {
     await Promise.all([
       setStoredLanguages({ from, to }),
       setProvider(selectedProvider),
       setApiKey(PROVIDERS.OPENROUTER, openRouterKey),
-      setApiKey(PROVIDERS.GEMINI, geminiKey)
+      setApiKey(PROVIDERS.GEMINI, geminiKey),
+      chrome.storage.local.set({
+        [GEMINI_CONFIG_KEY]: {
+          model: geminiModel,
+          translationSystemPrompt,
+          translationUserTemplate,
+          examplesSystemPrompt,
+          examplesUserTemplate
+        }
+      })
     ]);
     showStatus('Preferences saved.');
   } catch (error) {
