@@ -352,3 +352,145 @@ button:hover {
     transform: translateY(0);
   }
 }
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.toolbar input[type="text"],
+.toolbar select {
+  min-width: 200px;
+}
+
+label.inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #475569;
+}
+
+#dictList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dict-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+}
+
+.dict-left {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.dict-text {
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.dict-trans {
+  color: #334155;
+}
+
+.dict-meta {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.dict-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.icon-btn {
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #334155;
+  border-radius: 10px;
+  padding: 8px 10px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.icon-btn:hover { 
+  background: #eef2ff; 
+  transform: translateY(-1px);
+}
+
+.icon-btn.star-btn.active {
+  background: #fde68a;
+  border-color: #fcd34d;
+}
+
+.empty {
+  color: #64748b;
+  font-style: italic;
+}
+
+.lang-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.lang-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid #cbd5f5;
+  background: linear-gradient(135deg, #f8fafc 0%, #e0e7ff 100%);
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  color: #1e293b;
+}
+
+.fc-container {
+  display: block;
+}
+
+.fc-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 16px;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.fc-prompt {
+  font-size: 20px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.fc-answer {
+  font-size: 18px;
+  color: #334155;
+}
+
+.fc-progress {
+  font-size: 12px;
+  color: #64748b;
+  margin-top: 6px;
+}

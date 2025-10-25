@@ -1,26 +1,40 @@
 const navItems = document.querySelectorAll('.nav-item');
 const tabContents = document.querySelectorAll('.tab-content');
 
+function activateTab(tabName) {
+  const item = document.querySelector(`.nav-item[data-tab="${tabName}"]`);
+  const content = document.getElementById(`${tabName}-tab`);
+  if (!item || !content) return;
+  navItems.forEach((nav) => nav.classList.remove('active'));
+  tabContents.forEach((c) => c.classList.remove('active'));
+  item.classList.add('active');
+  content.classList.add('active');
+  localStorage.setItem('translite_active_tab', tabName);
+  try { history.replaceState(null, '', `#${tabName}`); } catch (_) {}
+}
+
 navItems.forEach((item) => {
   item.addEventListener('click', () => {
     const tabName = item.getAttribute('data-tab');
-
-    // Remove active class from all nav items and contents
-    navItems.forEach((nav) => nav.classList.remove('active'));
-    tabContents.forEach((content) => content.classList.remove('active'));
-
-    // Add active class to clicked nav item and corresponding content
-    item.classList.add('active');
-    document.getElementById(`${tabName}-tab`).classList.add('active');
-
-    // Save tab preference
-    localStorage.setItem('translite_active_tab', tabName);
+    activateTab(tabName);
   });
 });
 
-// Restore tab preference on page load
-const savedTab = localStorage.getItem('translite_active_tab') || 'settings';
-const savedItem = document.querySelector(`.nav-item[data-tab="${savedTab}"]`);
-if (savedItem) {
-  savedItem.click();
+async function restoreInitialTab() {
+  let target = (location.hash || '').replace('#', '');
+  if (!target) {
+    try {
+      const stored = await chrome.storage.local.get(['translite_options_target_tab']);
+      if (stored.translite_options_target_tab) {
+        target = stored.translite_options_target_tab;
+        await chrome.storage.local.remove(['translite_options_target_tab']);
+      }
+    } catch (_) {}
+  }
+  if (!target) {
+    target = localStorage.getItem('translite_active_tab') || 'settings';
+  }
+  activateTab(target);
 }
+
+restoreInitialTab();

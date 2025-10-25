@@ -24,6 +24,10 @@
           <span class="nav-icon">📊</span>
           <span class="nav-label">Analytics</span>
         </button>
+        <button class="nav-item" data-tab="dictionary">
+          <span class="nav-icon">📚</span>
+          <span class="nav-label">Dictionary</span>
+        </button>
       </nav>
     </aside>
 
@@ -213,11 +217,114 @@
           <button id="resetAnalytics" type="button" class="secondary">Reset Analytics</button>
         </div>
       </div>
+
+      <!-- Dictionary Tab -->
+      <div class="tab-content" id="dictionary-tab">
+        <div class="content-header">
+          <h1>Dictionary & Insights</h1>
+          <p>Your personal vocabulary: track, review, and master the words you translate.</p>
+        </div>
+
+        <section class="card">
+          <h2>Vocabulary Overview</h2>
+          <p>Aggregate stats from your translations.</p>
+          <div class="analytics-grid">
+            <div class="stat-card">
+              <div class="stat-label">Total Entries</div>
+              <div class="stat-value" id="dictTotalEntries">0</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Total Lookups</div>
+              <div class="stat-value" id="dictTotalLookups">0</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Starred</div>
+              <div class="stat-value" id="dictStarredCount">0</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Due for Review</div>
+              <div class="stat-value" id="dictDueCount">0</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Browse</h2>
+          <p>Search and filter your dictionary. Click the star to favorite words you want to study.</p>
+          <div class="toolbar">
+            <input id="dictSearch" type="text" placeholder="Search text or translation..." />
+            <select id="dictLangFilter"></select>
+            <label class="inline">
+              <input id="dictStarredOnly" type="checkbox" /> Starred only
+            </label>
+            <select id="dictSortBy">
+              <option value="recent">Sort: Recent</option>
+              <option value="count">Sort: Most Looked Up</option>
+              <option value="alpha">Sort: A → Z</option>
+              <option value="starred">Sort: Starred first</option>
+            </select>
+          </div>
+          <div id="dictList"></div>
+        </section>
+
+        <section class="card">
+          <h2>Flashcards & Review</h2>
+          <p>Spaced repetition helps you retain vocabulary. Start a quick session.</p>
+          <div class="button-row">
+            <button id="fcStartBtn" type="button">Start 10-card session</button>
+          </div>
+          <div id="fcContainer" class="fc-container" hidden>
+            <div class="fc-card">
+              <div class="fc-prompt" id="fcPrompt">—</div>
+              <div class="fc-answer" id="fcAnswer" hidden>—</div>
+              <div class="button-row">
+                <button id="fcRevealBtn" type="button" class="secondary">Reveal</button>
+                <button id="fcCorrectBtn" type="button">I got it</button>
+                <button id="fcWrongBtn" type="button" class="secondary">I forgot</button>
+              </div>
+              <div class="fc-progress" id="fcProgress">0 / 0</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Top Languages</h2>
+          <p>Languages you translate most often.</p>
+          <div class="lang-stats">
+            <div>
+              <div class="stat-label">Top Target Languages</div>
+              <div id="dictTopToLangs" class="lang-list"></div>
+            </div>
+            <div>
+              <div class="stat-label">Top Source Languages</div>
+              <div id="dictTopFromLangs" class="lang-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Top Words</h2>
+          <p>Most frequently translated entries.</p>
+          <div id="dictTopWords" class="lang-list"></div>
+        </section>
+
+        <section class="card">
+          <h2>Data Control</h2>
+          <p>Export or import your dictionary. You can also clear it.</p>
+          <div class="button-row">
+            <button id="dictExportBtn" type="button">Export</button>
+            <input id="dictImportInput" type="file" accept="application/json" hidden />
+            <button id="dictImportBtn" type="button" class="secondary">Import</button>
+            <button id="dictClearBtn" type="button" class="secondary">Clear Dictionary</button>
+          </div>
+        </section>
+      </div>
     </main>
   </div>
 
   <script type="module" src="options.js"></script>
   <script type="module" src="analytics.js"></script>
+  <script type="module" src="dictionary.js"></script>
   <script type="module" src="tabs.js"></script>
 </body>
 

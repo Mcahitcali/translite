@@ -152,7 +152,13 @@
   function sendModalPrefill(text, options = {}) {
     const message = {
       type: 'TRANSLLITE_MODAL_PREFILL',
-      payload: { text, autoTranslate: Boolean(options.autoTranslate), position: options.position || null }
+      payload: {
+        text,
+        autoTranslate: Boolean(options.autoTranslate),
+        position: options.position || null,
+        sourceUrl: window.location.href,
+        sourceTitle: document.title
+      }
     };
 
     if (modalFrame?.contentWindow && modalFrame.dataset.ready === 'true') {

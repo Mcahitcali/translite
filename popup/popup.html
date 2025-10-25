@@ -29,10 +29,16 @@
 
       <label class="textarea-label" for="popupText">Quick translate</label>
       <textarea id="popupText" rows="4" placeholder="Type or paste text to translate..."></textarea>
+      <p class="mini-note">Only short phrases (≤ 6 words or ≤ 60 characters) are saved to your Dictionary.</p>
 
       <div class="buttons">
         <button id="popupTranslate" type="button">Translate</button>
         <button id="popupOpenModal" type="button" class="secondary">Open modal on tab</button>
+      </div>
+
+      <div class="buttons alt">
+        <button id="openDictionaryBtn" type="button" class="secondary">Open Dictionary</button>
+        <button id="studyNowBtn" type="button" class="secondary">Study Now</button>
       </div>
 
       <section class="result" id="popupResult">No translation yet.</section>

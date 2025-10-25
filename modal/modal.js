@@ -7,7 +7,8 @@ import {
   DEFAULT_PROVIDER,
   trackTranslationRequest,
   trackSuccessfulTranslation,
-  trackFailedTranslation
+  trackFailedTranslation,
+  recordTranslationLog
 } from '../utils/storage.js';
 import { LANGUAGE_OPTIONS } from '../utils/languages.js';
 
@@ -43,6 +44,8 @@ let shouldAutoTranslate = false;
 let currentProvider = PROVIDERS.GEMINI;
 let statusResetTimer;
 let currentText = '';
+let currentSourceUrl = '';
+let currentSourceTitle = '';
 
 // Positioning Constants
 const ICON_OFFSET = 44;
@@ -246,6 +249,17 @@ async function handleTranslate(autoTriggered = false) {
 
     updateTranslation(response.translation);
     setStatus('Translation complete.', 'info');
+    try {
+      await recordTranslationLog({
+        text: currentText,
+        translation: response.translation,
+        from: currentFrom,
+        to: currentTo,
+        provider: response.provider || currentProvider,
+        sourceUrl: currentSourceUrl,
+        sourceTitle: currentSourceTitle
+      });
+    } catch (_) {}
     
     // Track successful translation
     await trackSuccessfulTranslation(currentProvider);
@@ -265,8 +279,9 @@ function applyStoredLanguages(languages) {
   const to = languages?.to && toSelect.querySelector(`option[value="${languages.to}"]`)
     ? languages.to
     : DEFAULT_LANGUAGES.to;
-
+  const from = languages?.from || DEFAULT_LANGUAGES.from;
   currentTo = to;
+  currentFrom = from;
   toSelect.value = to;
 }
 
@@ -360,8 +375,12 @@ window.addEventListener('message', (event) => {
   if (event.data.type === 'TRANSLLITE_MODAL_PREFILL') {
     const incoming = event.data.payload?.text || '';
     const incomingPos = event.data.payload?.position || null;
+    const incomingUrl = event.data.payload?.sourceUrl || '';
+    const incomingTitle = event.data.payload?.sourceTitle || '';
     if (incoming) {
       currentText = incoming;
+      currentSourceUrl = incomingUrl;
+      currentSourceTitle = incomingTitle;
       setStatus('', 'info', { autoReset: false });
       
       // Always auto-translate when text is provided

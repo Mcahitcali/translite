@@ -1,5 +1,5 @@
 import { LANGUAGE_OPTIONS, DETECT_LANGUAGE_LABEL } from '../utils/languages.js';
-import { getStoredLanguages, setStoredLanguages, PROVIDERS, DEFAULT_LANGUAGES } from '../utils/storage.js';
+import { getStoredLanguages, setStoredLanguages, PROVIDERS, DEFAULT_LANGUAGES, recordTranslationLog } from '../utils/storage.js';
 
 const fromSelect = document.getElementById('popupFrom');
 const toSelect = document.getElementById('popupTo');
@@ -10,6 +10,8 @@ const openOptionsBtn = document.getElementById('openOptions');
 const textArea = document.getElementById('popupText');
 const resultEl = document.getElementById('popupResult');
 const statusEl = document.getElementById('popupStatus');
+const openDictionaryBtn = document.getElementById('openDictionaryBtn');
+const studyNowBtn = document.getElementById('studyNowBtn');
 
 let currentFrom = DEFAULT_LANGUAGES.from;
 let currentTo = DEFAULT_LANGUAGES.to;
@@ -116,6 +118,17 @@ async function handleTranslate() {
 
     setResult(response.translation);
     showStatus(`Translation ready (${formatProvider(response.provider)}).`);
+    try {
+      await recordTranslationLog({
+        text,
+        translation: response.translation,
+        from: currentFrom,
+        to: currentTo,
+        provider: response.provider || '',
+        sourceUrl: 'popup',
+        sourceTitle: 'Translite Popup'
+      });
+    } catch (_) {}
   } catch (error) {
     showStatus(error.message, 'error');
   } finally {
@@ -172,6 +185,23 @@ translateBtn.addEventListener('click', handleTranslate);
 openModalBtn.addEventListener('click', handleOpenModal);
 
 openOptionsBtn.addEventListener('click', () => {
+  chrome.runtime.openOptionsPage();
+});
+
+openDictionaryBtn?.addEventListener('click', async () => {
+  try {
+    await chrome.storage.local.set({ translite_options_target_tab: 'dictionary' });
+  } catch (_) {}
+  chrome.runtime.openOptionsPage();
+});
+
+studyNowBtn?.addEventListener('click', async () => {
+  try {
+    await chrome.storage.local.set({ 
+      translite_options_target_tab: 'dictionary',
+      translite_dictionary_autostart: true
+    });
+  } catch (_) {}
   chrome.runtime.openOptionsPage();
 });
 
